@@ -1,7 +1,7 @@
 from client import create_gateway_client
-import compassiot.compass.v1.time_pb2 as time
-import compassiot.platform.v1.unary_pb2 as unary
-import compassiot.platform.v2.unary_pb2 as unary_v2
+import compassiot.compass.v1.time_pb as time
+import compassiot.platform.v1.unary_pb as unary
+import compassiot.platform.v2.unary_pb as unary_v2
 
 # Speeds in requests and responses are always km/h
 KMH_PER_MPH = 1.609344
@@ -36,7 +36,7 @@ def main():
         )
     )
 
-    response = client.AggregateByPath(request)
+    response = client.aggregate_by_path(request)
 
     print(response)
 

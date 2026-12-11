@@ -1,6 +1,6 @@
 from client import create_gateway_client
-from compassiot.gateway.v1.gateway_pb2 import RoadMatchPathRequest, RoadMatchPathResponse
-from compassiot.compass.v1.geo_pb2 import LatLng
+from compassiot.gateway.v1.gateway_pb import RoadMatchPathRequest, RoadMatchPathResponse
+from compassiot.compass.v1.geo_pb import LatLng
 
 
 def main():
@@ -14,7 +14,7 @@ def main():
                     ]
     )
 
-    response = client.RoadMatchPath(request)
+    response = client.road_match_path(request)
 
     print(response)
 

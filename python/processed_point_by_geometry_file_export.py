@@ -1,11 +1,9 @@
-from client import create_gateway_client, get_enum_str
+from client import create_gateway_client
 
-import grpc
-import compassiot.gateway.v1.gateway_pb2_grpc as gateway
-import compassiot.compass.v1.time_pb2 as time
-import compassiot.platform.v1.streaming_pb2 as streaming
-import compassiot.compass.v1.vehicle_pb2 as vehicle
-import compassiot.compass.v1.file_pb2 as file
+import compassiot.compass.v1.time_pb as time
+import compassiot.platform.v1.streaming_pb as streaming
+import compassiot.compass.v1.vehicle_pb as vehicle
+import compassiot.compass.v1.file_pb as file
 
 def main():
     client = create_gateway_client()
@@ -47,17 +45,17 @@ def main():
         # specify if any filter exists, leave empty for all data
         filters=[streaming.RawRequestFilter.UNSPECIFIED],
         # specify all vehicle types that you would like to receive in the response, leave empty for all vehicle types
-        vehicle_type_filter=[vehicle.VehicleType.CAR, vehicle.VEHICLE_TYPE_UNSPECIFIED, vehicle.VehicleType.BUS,
+        vehicle_type_filter=[vehicle.VehicleType.CAR, vehicle.VehicleType.UNSPECIFIED, vehicle.VehicleType.BUS,
         vehicle.VehicleType.HV, vehicle.VehicleType.VAN, vehicle.VehicleType.TRUCK, vehicle.VehicleType.LCV,
         vehicle.VehicleType.LV, vehicle.VehicleType.CRANE, vehicle.VehicleType.TRACTOR,
         vehicle.VehicleType.TRAILER, vehicle.VehicleType.LOADER, vehicle.VehicleType.MOTORCYCLE,
         vehicle.VehicleType.GARBAGE_TRUCK, vehicle.VehicleType.MICROBUS, vehicle.VehicleType.SUV,
         vehicle.VehicleType.LOADER, vehicle.VehicleType.PICKUP_TRUCK],
-        file_type = file.CSV
+        file_type = file.FileType.CSV
 
     )
 
-    response = client.ProcessedPointByGeometryFileExport(request)
+    response = client.processed_point_by_geometry_file_export(request)
     print(response)
 
 

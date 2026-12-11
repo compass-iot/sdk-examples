@@ -1,7 +1,7 @@
 from client import create_gateway_client
-import compassiot.compass.v1.geo_pb2 as geo
-import compassiot.compass.v1.time_pb2 as time
-import compassiot.platform.v1.unary_pb2 as unary
+import compassiot.compass.v1.geo_pb as geo
+import compassiot.compass.v1.time_pb as time
+import compassiot.platform.v1.unary_pb as unary
 
 
 def main():
@@ -32,7 +32,7 @@ def main():
         )
     )
 
-    response = client.IntersectionAnalysis(request)
+    response = client.intersection_analysis(request)
 
     print(response)
 
