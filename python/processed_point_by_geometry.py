@@ -1,23 +1,24 @@
-from client import create_gateway_client, get_enum_str
+from client import create_gateway_client
 
-import grpc
-import compassiot.gateway.v1.gateway_pb2_grpc as gateway
-import compassiot.compass.v1.time_pb2 as time
-import compassiot.platform.v1.streaming_pb2 as streaming
-import compassiot.compass.v1.vehicle_pb2 as vehicle
+from connectrpc.code import Code
+from connectrpc.errors import ConnectError
+from compassiot.gateway.v1.gateway_connect import ServiceClientSync
+import compassiot.compass.v1.time_pb as time
+import compassiot.platform.v1.streaming_pb as streaming
+import compassiot.compass.v1.vehicle_pb as vehicle
 
 
-def paginate_processed_point(client: gateway.ServiceStub, req: streaming.ProcessedPointByGeometryRequest):
-    stream = client.ProcessedPointByGeometry(req)
+def paginate_processed_point(client: ServiceClientSync, req: streaming.ProcessedPointByGeometryRequest):
+    stream = client.processed_point_by_geometry(req)
     while True:
         try:
             for response in stream:
-                req.last_received_timestamp.CopyFrom(response.timestamp)
+                req.last_received_timestamp = response.timestamp
                 yield response
-        except grpc.RpcError as e:
-            if e.code() == grpc.StatusCode.DEADLINE_EXCEEDED:
+        except ConnectError as e:
+            if e.code == Code.DEADLINE_EXCEEDED:
                 print("DeadlineExceed, retrying")
-                stream = client.ProcessedPointByGeometry(req)
+                stream = client.processed_point_by_geometry(req)
                 continue
             else:
                 raise e
@@ -64,7 +65,7 @@ def main():
         # specify if any filter exists, leave empty for all data
         filters=[streaming.RawRequestFilter.UNSPECIFIED],
         # specify all vehicle types that you would like to receive in the response, leave empty for all vehicle types
-        vehicle_type_filter=[vehicle.VehicleType.CAR, vehicle.VEHICLE_TYPE_UNSPECIFIED, vehicle.VehicleType.BUS,
+        vehicle_type_filter=[vehicle.VehicleType.CAR, vehicle.VehicleType.UNSPECIFIED, vehicle.VehicleType.BUS,
         vehicle.VehicleType.HV, vehicle.VehicleType.VAN, vehicle.VehicleType.TRUCK, vehicle.VehicleType.LCV,
         vehicle.VehicleType.LV, vehicle.VehicleType.CRANE, vehicle.VehicleType.TRACTOR,
         vehicle.VehicleType.TRAILER, vehicle.VehicleType.LOADER, vehicle.VehicleType.MOTORCYCLE,
@@ -74,8 +75,8 @@ def main():
     )
 
     for response in paginate_processed_point(client, request):
-        ## helper to print enum objects
-        # print("Vehicle Type:", get_enum_str(response, streaming.ProcessedPoint.VEHICLE_TYPE_FIELD_NUMBER, response.vehicle_type))
+        ## enum fields are Python enums, so you can print their names
+        # print("Vehicle Type:", response.vehicle_type.name)
         print(response)
 
 

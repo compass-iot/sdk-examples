@@ -1,9 +1,7 @@
-from client import create_gateway_client, get_enum_str
+from client import create_gateway_client
 
-import grpc
-import compassiot.gateway.v1.gateway_pb2_grpc as gateway
-import compassiot.compass.v1.time_pb2 as time
-import compassiot.platform.v1.streaming_pb2 as streaming
+import compassiot.compass.v1.time_pb as time
+import compassiot.platform.v1.streaming_pb as streaming
 
 def main():
     client = create_gateway_client()
@@ -43,9 +41,9 @@ def main():
 
     )
 
-    for response in client.TrajectoryByPath(request):
-        ## helper to print enum objects
-        # print("Vehicle Type:", get_enum_str(response, streaming.ProcessedPoint.VEHICLE_TYPE_FIELD_NUMBER, response.vehicle_type))
+    for response in client.trajectory_by_path(request):
+        ## enum fields are Python enums, so you can print their names
+        # print("Vehicle Type:", response.vehicle_type.name)
         print(response)
 
 

@@ -1,5 +1,5 @@
-from client import create_gateway_client, retry_stream, SHORT_TIMEOUT_SEC
-import compassiot.platform.v1.streaming_pb2 as streaming
+from client import create_gateway_client, retry_stream, SHORT_TIMEOUT_MS
+import compassiot.platform.v1.streaming_pb as streaming
 
 
 def main():
@@ -11,7 +11,7 @@ def main():
         max_staleness_minutes=10
     )
     
-    for response in retry_stream(lambda: client.RealtimeRawPointByGeometry(request, timeout=SHORT_TIMEOUT_SEC)):
+    for response in retry_stream(lambda: client.realtime_raw_point_by_geometry(request, timeout_ms=SHORT_TIMEOUT_MS)):
         print(response)
 
 
